@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoveTail</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div id="landing-page-wrapper">
+        <div class="hero-section">
+            <div class="hero-image-wrapper">
+                <img src="left-side.png" class="hero-img">
+            </div>
+
+            <div class="hero-text">
+                <h1>STOP JUGGLING.</h1>
+                <h2 class="accent-text">START DOVETAILING!</h2>
+                <div class="scroll-indicator">
+                    <span>Scroll to Enter Vault</span>
+                    <div class="arrow">↓</div>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <img src="right-side.png" class="hero-img">
+            </div>
+        </div>
+    </div>
+
+
+    <div class="intro-section">
+        <h3 class="intro-lead">Built by students, for the students</h3>
+        <ul style="margin-top: 20px;"></ul>
+        <p class="intro-text">
+            Dovetail was born from a simple realization: learning shouldn't feel like a search mission.
+            By merging your lecture playlists, notes, and previous year questions into a single,
+            seamless workflow, we’ve removed the friction from focus.
+        </p>
+        <p class="intro-welcome">Welcome to a more organized way to learn.</p>
+    </div>
+
+
+    <div class="auth-container" id="login-screen">
+        <div class="login-card">
+            <div class="login-visual">
+                <p>Log in to access your personalized study vault.</p>
+            </div>
+            <div class="login-form">
+                <h2>User Login</h2>
+                <input type="email" id="login-email" placeholder="Email Address">
+                <input type="password" id="login-password" placeholder="Password">
+                <button id="login-btn" class="login-btn">LOGIN</button>
+                <p style="margin-top:15px; font-size: 0.8rem; color: #94a3b8;">
+                    New user? <a href="javascript:void(0)" id="toggle-auth-link"
+                        style="color: #6a5af9; font-weight: bold;">Create Account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="setup-screen" class="full-page-center hidden">
+        <div class="glass-card">
+            <h1>Setup your profile 📚</h1>
+            <input type="email" id="signup-email" placeholder="Email Address">
+            <input type="password" id="signup-password" placeholder="Create Password">
+
+            <div class="setup-row">
+                <select id="signup-course">
+                    <option value="">Select Course</option>
+                    <option value="BSc Computer Science">BSc Computer Science</option>
+                    <option value="BCA">B.A.LL.B.</option>
+                    <option value="BSc Biotechnology">BSc Biotechnology</option>
+                </select>
+                <select id="signup-semester">
+                    <option value="">Select Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                    <option value="9">Semester 9</option>
+                    <option value="10">Semester 10</option>
+                </select>
+            </div>
+
+            <button onclick="signUpUser()" class="add-btn" style="width:100%;">Enter Vault</button>
+            <p style="font-size: 0.8rem; cursor:pointer;" onclick="toggleAuth()">Back to Login</p>
+        </div>
+    </div>
+
+
+    <div id="dashboard-screen" class="container hidden">
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>DoveTail!</h2>
+            </div>
+
+            <ul>
+                <li class="active" onclick="showSection('dashboard-section')">📊 Dashboard</li>
+                <li onclick="showSection('syllabus-section')">📚 View Syllabus</li>
+                <li onclick="showSection('notes-section')">📝 Notes</li>
+                <li onclick="showSection('lectures-section')">📺 Binge Lectures</li>
+                <li onclick="showSection('pyq-section')">📄 PYQs</li>
+            </ul>
+        </nav>
+
+
+        <div class="main-content">
+
+            <div class="top-nav" style="display: flex; justify-content: flex-end; padding: 10px;">
+                <div class="menu-container" style="position: relative;">
+                    <button class="menu-trigger" onclick="toggleMenu()"
+                        style="background:none; border:none; color:white; font-size:24px; cursor:pointer;">⋮</button>
+
+                    <div id="dropdown-menu" class="dropdown-content hidden">
+                        <a href="javascript:void(0)" onclick="showSection('profile-section')">👤 My Profile</a>
+                        <a href="javascript:void(0)" onclick="toggleDarkMode()">☀️ Light Mode</a>
+                        <a href="javascript:void(0)" onclick="showSection('about-section')">ℹ️ About</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dashboard-section" class="tab-content">
+                <div class="profile-bar">
+                    <div class="user-meta">
+                        <span class="user-avatar">👤</span>
+                        <div>
+                            <h2 id="user-display-name">Loading...</h2>
+                            <p id="user-display-meta">Course & Semester</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutUser()" class="primary-btn" style="margin-top: 10px">Logout</button>
+                </div>
+
+                <div class="card task-manager-card">
+                    <div class="task-header">
+                        <h3>📅 Upcoming Deadlines & Tasks</h3>
+                        <div class="task-inputs">
+                            <input type="text" id="task-name" placeholder="Assignment/Task name...">
+                            <input type="date" id="task-date">
+                            <button class="add-btn" onclick="addNewTask()">+ Add Task</button>
+                        </div>
+                    </div>
+                    <table class="task-table">
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Due Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-list-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="syllabus-section" class="tab-content hidden">
+                <h1>Syllabus Planner 📚</h1>
+                <div class="glass-card-no-center">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <select id="subject-select" style="flex: 2;">
+                            <option value="">Select Subject</option>
+                            <option value="English language and Professional Courses-I">English language and
+                                Professional Courses-I</option>
+                            <option value="Applied Mathematics-I">Applied Mathematics-I</option>
+                            <option value="Applied Physics">Applied Physics</option>
+                            <option value="Computer Fundamentals,MS Windows and MS Office Tools">Computer
+                                Fundamentals,MS Windows and MS Office Tools </option>
+                            <option value="English Language and Professional Communication-II">English Language
+                                and
+                                Professional Communication-II</option>
+                            <option value="Applied Mathematics-II">Applied Mathematics-II</option>
+                            <option value="Basic Electronics">Basic Electronics</option>
+                            <option value="Programming in C">Programming in C</option>
+                            <option value="Discrete Structures">Discrete Structures</option>
+                            <option value="Switching Theory and Logic Design">Switching Theory and Logic Design
+                            </option>
+                            <option value="Data Structure using C">Data Structure using C</option>
+                            <option value="Computer Oriented Numeric Techniques">Computer Oriented Numeric
+                                Techniques
+                            </option>
+                            <option value="Computer Organisation">Computer Organisation</option>
+                            <option value="OOP Through C++">OOP Through C++</option>
+                            <option value="Data Base Management System">Data Base Management System</option>
+                            <option value="System Software and Networking">System Software and Networking</option>
+                            <option value="Java Programming">Java Programming</option>
+                            <option value="Computer Networks">Computer Networks</option>
+                            <option value="System Analysis and Design">System Analysis and Design</option>
+                            <option value="General English-I"> General English-I</option>
+                            <option value="General English-II"> General English-II</option>
+                            <option value="General English-III"> General English-III</option>
+                            <option value="General English-IV"> General English-IV</option>
+                            <option value="Political Science"> Political Science</option>
+                            <option value="Political Science-I"> Political Science-I</option>
+                            <option value="Political Science-II"> Political Science-II</option>
+                            <option value="Political Science-III"> Political Science-III</option>
+                            <option value="Political Science-IV"> Political Science-IV</option>
+                            <option value="Sociology-I"> Sociology-I</option>
+                            <option value="Sociology-II"> Sociology-II</option>
+                            <option value="Economics-I"> Economics-I</option>
+                            <option value="Economics-II"> Economics-II</option>
+                            <option value="Indian History-I"> Indian History-I</option>
+                            <option value="Indian History-II"> Indian History-II</option>
+                            <option value="Law and Media"> Law and Media</option>
+                            <option value="Law and Media-II"> Law and Media-II</option>
+                            <option value="Law of Torts and Consumer protection"> Law of Torts and Consumer protection
+                            </option>
+                            <option value="Law of Human Rights"> Law of Human Rights</option>
+                            <option value="Indian Legal and Constitutional History"> Indian Legal and Constitutional
+                                History</option>
+                            <option value="Contract-I"> Contract-I</option>
+                            <option value="Biochemistry"> Biochemistry</option>
+                            <option value="Biophysics"> Biophysics</option>
+                            <option value="Cell Biology"> Cell Biology</option>
+                            <option value="Microbiology"> Microbiology</option>
+                            <option value="Genetics"> Genetics</option>
+                            <option value="Instrumentation and Bio-analytical techniques"> Instrumentation and Bio-analytical Techniques</option>
+                            <option value="Biomathematics and Biostatistics"> Biomathematics and Biostatistics</option>
+                            <option value="Biodiversity"> Biodiversity</option>
+                            <option value="Fundamentals of Computers and bioinformatics"> Fundamentals of Computer and bioinformatics</option>
+                            <option value="Bioenergetics and Biomembranes"> Bioenergetics and Biomembranes</option>
+                            <option value="Molecular Biology"> Molecular Biology</option>
+                            <option value="Molecular genetics and cytogenetics"> Molecular genetics and cytogenetics</option>
+                            <option value="Immunology and Immunotechnology"> Immunology and Immunotechnology</option>
+                            <option value="Recombinant DNA Technology"> Recombinant DNA Technology</option>
+                            <option value="Animal Physiology"> Animal Physiology</option>
+                            <option value="Plant Physiology"> Plant Physiology</option>
+                            <option value="Enzymes and Enzyme Technology"> Enzymes and Enzyme Technology</option>
+                            
+
+                        </select>
+                        <input type="number" id="months-input-roadmap" placeholder="Months?" style="flex: 1;">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="add-btn" style="flex: 1; background: #334155;"
+                            onclick="handleSyllabusAction('view')">👁️ View</button>
+                        <button class="add-btn" style="flex: 1;" onclick="handleSyllabusAction('plan')">📅 Generate
+                            Plan</button>
+                    </div>
+                    <div id="roadmap-container" style="margin-top:30px;"></div>
+                    <button id="download-btn" class="add-btn"
+                        style="display: none; margin-top: 20px; width: 100%; background: #10b981;"
+                        onclick="downloadPlanner()">
+                        📥 Download Study Plan (PDF)
+                    </button>
+                </div>
+            </div>
+
+            <div id="notes-section" class="tab-content hidden">
+                <h1>Subject Wise Notes 📝</h1>
+                <div class="glass-card-no-center">
+                    <h3>Upload New Study Material</h3>
+                    <div style="display: flex; gap: 10px; margin: 15px 0;">
+                        <input type="text" id="note-subject" placeholder="Subject Name" style="flex: 2;">
+                        <input type="file" id="note-file" style="flex: 2;">
+                    </div>
+                    <button class="add-btn" onclick="addNoteLink()" style="width:100%;">Add to Vault</button>
+                    <ul id="notes-list" style="list-style: none; margin-top: 20px; padding: 0;">
+                    </ul>
+                </div>
+            </div>
+
+            <div id="lectures-section" class="tab-content hidden">
+                <h1>Binge Lectures 📺</h1>
+                <div class="glass-card-no-center">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" id="playlist-title" placeholder="Topic Name" style="flex: 2;">
+                        <input type="text" id="playlist-url" placeholder="YouTube Link" style="flex: 3;">
+                        <button class="add-btn" onclick="addPlaylist()">Save</button>
+                    </div>
+                    <div id="playlist-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="pyq-section" class="tab-content hidden">
+                <h1>Previous Year Questions 📄</h1>
+                <div class="glass-card-no-center">
+                    <h3>Upload Question Paper Link</h3>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <input type="text" id="pyq-subject-input" placeholder="Subject Name" style="flex: 2;">
+                        <input type="text" id="pyq-link-input" placeholder="Paste Google Drive Link..."
+                            style="flex: 3;">
+                        <button onclick="savePYQLink()" class="add-btn" style="flex: 1;">Save Link</button>
+                    </div>
+                    <div id="pyq-display" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <div id="about-section" class="tab-content hidden">
+                <h1>About DoveTail! ✨</h1>
+                <div class="glass-card-no-center">
+                    <p>It started with a pretty simple observation, studying wasn't the hard part. Finding everything
+                        you needed to study was.
+                        The right playlist for a subject, notes, PYQs, all scattered across
+                        different drives, groups and links. Every semester, before the actual studying could begin,
+                        there was this whole search mission that nobody signed up for.
+                        DoveTail is our answer to that. One platform where students can access notes, lectures and
+                        question papers, all in one place. Built by students who faced the same problem, for students
+                        who still do.</p>
+                    <ul style="margin-top: 20px;"></ul>
+                    <div class="story-card">
+                        <h4>Why DoveTail?</h4>
+                        <ul style="margin-top: 10px;"></ul>
+                        <p>
+                            In craftsmanship, a Dovetail is the strongest way to join two separate
+                            pieces into one seamless, unbreakable whole.
+                            We do the same for your studies. We take your scattered resources and your schedule, and we
+                            lock them together into one simple, fast workspace.
+                        </p>
+                    </div>
+                    <ul style="margin-top: 20px;"></ul>
+                    <h3>Future Updates:</h3>
+                    <ul style="margin-top: 10px;"></ul>
+                    <ul>
+                        <li>AI Study Assistant- From generating personalized study plans to answering doubts and
+                            summarizing topics, an integrated AI built strictly for academic purposes</li>
+                        <li>Search Bar- Find notes, lectures and PYQs instantly without scrolling through everything.
+                        </li>
+                        <li>Student Chat Room- A space for students to discuss, collaborate and help each other.</li>
+                        <li>Feedback Portal</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="profile-section" class="tab-content hidden">
+                <h1>My Study Vault 👤</h1>
+
+                <div class="vault-split">
+
+                    <div class="vault-column">
+                        <h4><span class="emoji">⭐</span> Saved Playlists</h4>
+                        <div id="saved-lectures"></div>
+                    </div>
+
+                    <div class="vault-column">
+                        <h4><span class="emoji">📄</span> Saved Notes</h4>
+                        <div id="saved-notes"></div>
+                    </div>
+
+                    <div class="vault-column">
+                        <h4><span class="emoji">📁</span> Saved PYQs</h4>
+                        <div id="saved-pyqs"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <nav class="mobile-nav" style="display:none;">
+            <button onclick="showSection('dashboard-section')">📊<span>Home</span></button>
+            <button onclick="showSection('syllabus-section')">📚<span>Syllabus</span></button>
+            <button onclick="showSection('notes-section')">📝<span>Notes</span></button>
+            <button onclick="showSection('lectures-section')">📺<span>Lectures</span></button>
+            <button onclick="showSection('pyq-section')">📄<span>PYQs</span></button>
+        </nav>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
